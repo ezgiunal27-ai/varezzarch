@@ -1,4 +1,4 @@
-const V='aski-7b378570',D=['./', 'three.min.js', 'uygulama.webmanifest', 'simge-192.png', 'simge-180.png', 'f/latin-500.woff2', 'f/latin-600.woff2', 'f/latin-700.woff2', 'f/latin-800.woff2', 'f/latin-ext-500.woff2', 'f/latin-ext-600.woff2', 'f/latin-ext-700.woff2', 'f/latin-ext-800.woff2'];
+const V='aski-7d3e88da',D=['./', 'three.min.js', 'uygulama.webmanifest', 'simge-192.png', 'simge-180.png', 'f/latin-500.woff2', 'f/latin-600.woff2', 'f/latin-700.woff2', 'f/latin-800.woff2', 'f/latin-ext-500.woff2', 'f/latin-ext-600.woff2', 'f/latin-ext-700.woff2', 'f/latin-ext-800.woff2'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(D)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('aski-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.match('./')));return}e.respondWith(caches.match(r).then(x=>x||fetch(r)))});
