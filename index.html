@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezgi Ünal · VarezzArch</title>
+<meta name="description" content="Ezgi Ünal, VarezzArch iç mimarlık. İç mekan tasarımı, render, AutoCAD teknik çizim ve restorasyon rölövesi.">
+<meta name="theme-color" content="#141011">
+<link rel="canonical" href="https://ezgiunal27-ai.github.io/varezzarch/"><meta property="og:url" content="https://ezgiunal27-ai.github.io/varezzarch/"><meta property="og:type" content="website"><meta property="og:site_name" content="VarezzArch"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="VarezzArch · Ezgi Ünal"><meta property="og:description" content="İç mekan tasarımı, render, 3D model ve 1/1 detaya kadar teknik çizim. Planda bir noktaya dokun, mekanın içine gir.">
+<meta property="og:image" content="https://ezgiunal27-ai.github.io/varezzarch/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: kişisel ve sıcak; bir iç mimarın kendi defteri gibi
+IDEA: mekanın içine girilen bir sergi; her proje bir oda, çizimler pafta gibi asılı
+PICTURE: tam ekran Vintarium render'ı, sonra büyük proje görselleri; çizimler antetli pafta çerçevesinde
+COLOUR and TYPE: mahzen karanlığı, krem metin, pirinç vurgu; DM Serif Display + Archivo
+LAYOUT: tam ekran giriş, dönüşümlü proje odaları, pafta duvarı, render şeridi, iletişim
+*/
+:root{color-scheme:dark;--bg:#141011;--bg2:#1d1718;--ink:#efe6dc;--soft:#a99b90;--brass:#c9a46a;--line:#3a2f2d;--paper:#f2ede4;--pink:#2a1f20}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--brass)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+/* üst */
+header{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s}
+header.on{background:rgba(20,16,17,.97);border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;font-size:15px}
+.bar b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px}
+.bar b i{color:var(--brass)}
+.bar nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;opacity:.85;display:inline-flex;align-items:center;gap:7px}
+.ig{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}.ig .dot{fill:currentColor;stroke:none}
+.row a{display:inline-flex;align-items:center;gap:8px}
+/* giriş */
+.hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,.55) 0%,rgba(20,16,17,0) 30%,rgba(20,16,17,.2) 55%,var(--bg) 100%)}
+.hero .w{position:relative;z-index:1;width:100%;padding-bottom:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(56px,10vw,138px);letter-spacing:-.02em}
+.hero h1 i{color:var(--brass)}
+.hero p{font-size:18px;max-width:42ch}
+.hero small{display:block;color:var(--soft);font-size:14px;margin-top:12px}
+.cap{position:absolute;right:max(5vw,16px);top:84px;z-index:1;font-size:13px;color:var(--ink);opacity:.75;writing-mode:vertical-rl}
+/* proje odası */
+.room{padding:clamp(56px,8vw,120px) 0}
+.room .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.room.flip .w{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.room.flip .pics{order:2}
+.pics{display:grid;gap:14px}
+.pics.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end}
+.pics img{width:100%;display:block;object-fit:cover}
+.pics.two img:last-child{aspect-ratio:4/5;transform:translateY(clamp(20px,4vw,48px))}
+.num{font-family:"DM Serif Display",serif;font-style:italic;color:var(--brass);font-size:20px}
+.room h2{font-size:clamp(38px,5vw,64px);margin:6px 0 18px}
+.room p.t{color:var(--soft);font-size:17px;max-width:44ch}
+dl{display:grid;grid-template-columns:auto 1fr;margin:26px 0 0;font-size:14px;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft);padding-right:24px}
+/* pafta duvarı */
+.wall{background:var(--bg2);padding:clamp(56px,8vw,110px) 0}
+.wall h2{font-size:clamp(38px,5vw,64px)}
+.wall .intro{color:var(--soft);max-width:56ch;margin:14px 0 40px;font-size:17px}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.sheet{background:var(--paper);color:#2a2423;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transform:rotate(-.6deg)}
+.sheet:nth-child(2){transform:rotate(.7deg)}
+.sheet .area{aspect-ratio:1.414/1;border:1.5px solid #2a2423;position:relative;background-image:linear-gradient(#d8d2c8 1px,transparent 1px),linear-gradient(90deg,#d8d2c8 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
+.sheet .area img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.sheet .area svg{position:absolute;left:8%;top:12%;width:58%;height:70%}
+.sheet .area svg *{fill:none;stroke:#2a2423;stroke-width:1.2}
+.tb{position:absolute;right:0;bottom:0;width:44%;border-top:1.5px solid #2a2423;border-left:1.5px solid #2a2423;background:var(--paper);font-size:11px;line-height:1.35}
+.tb div{padding:5px 8px;border-bottom:1px solid #2a2423}
+.tb div:last-child{border:0}
+.tb b{font-size:13px;display:block}
+.sheet p{font-size:14px;padding-top:10px;color:#5b514e}
+/* render şeridi */
+.strip{padding:clamp(56px,8vw,110px) 0}
+.strip h2{font-size:clamp(38px,5vw,64px);margin-bottom:28px}
+.rr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rr figure{margin:0}
+.rr .im{aspect-ratio:3/4;background:linear-gradient(160deg,var(--pink),var(--bg2));display:grid;place-items:center;color:var(--soft);font-size:13px;overflow:hidden}
+.rr img{width:100%;height:100%;object-fit:cover}
+.rr figcaption{font-size:14px;color:var(--soft);padding-top:8px}
+.pics.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pics.three img:first-child{grid-column:span 2}
+.pics.three img:not(:first-child){aspect-ratio:4/3}
+@media(max-width:600px){.duo .w>.g{grid-template-columns:minmax(0,1fr)}}
+/* kaydırmalı giriş ve tur */
+.enter{height:260vh}
+.enter .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.hero img{transform-origin:50% 56%;will-change:transform}
+#h2{opacity:0}
+#planlar,#cizimler2,#cizimler0{scroll-margin-top:124px}
+.tour{position:relative;background:#fff}
+.stage{position:relative;height:calc(100vh - var(--hd,108px));height:calc(100svh - var(--hd,108px));min-height:460px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden;background:#fff}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.world img,.world svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.world polyline{fill:none;stroke:#8c1f2b;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.wl{position:absolute;top:-10%;height:120%;width:0;border-left:3px solid var(--brass)}
+.me{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#8c1f2b;border:4px solid #fff;box-shadow:0 0 0 2px #8c1f2b,0 6px 18px rgba(0,0,0,.4)}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;will-change:clip-path,transform}
+#saat,#saat .stage{background:#e9eae9}
+#orto{position:absolute;left:50%;top:46%;height:66%;max-width:94%;object-fit:contain;transform:translate(-50%,-50%)}
+#strip{position:absolute;inset:0;background:#1a1310;overflow:hidden}
+#film{position:absolute;left:0;top:50%;display:flex;will-change:transform}
+#film img{display:block;height:100%;width:auto;max-width:none;flex:none}
+#film img+img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%);mask-image:linear-gradient(90deg,transparent,#000 13%)}
+#mini{position:absolute;right:max(5vw,16px);top:122px;width:clamp(104px,15vw,210px);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#mini img,#mini svg{display:block;width:100%;height:auto}#mini svg{position:absolute;inset:0;height:100%}
+.tcap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:84px max(5vw,16px) 26px;background:linear-gradient(transparent,rgba(20,16,17,.8) 48%,rgba(20,16,17,.95));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+.tcap b{display:block;font:400 clamp(32px,5vw,60px)/1.05 "DM Serif Display",Georgia,serif}
+.tcap span{font-size:15px;color:#ddd0c4}
+
+.stage img{-webkit-user-drag:none;pointer-events:none}.tour,.seq{scroll-margin-top:var(--hd,108px)}.cw{position:absolute;inset:0;overflow:hidden}.tour .ph{z-index:2}.ph{visibility:hidden;background:#1d1718}.ph>img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}.tbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--brass);transform-origin:0 0;transform:scaleX(0)}
+/* büyük proje açılışı ve render mozaiği */
+.band{position:relative;height:min(92vh,860px);height:min(92svh,860px);display:flex;align-items:flex-end;overflow:hidden}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,.25) 0%,rgba(20,16,17,0) 30%,rgba(20,16,17,.35) 62%,var(--bg) 100%)}
+.band .w{position:relative;z-index:1;width:100%;padding-bottom:clamp(20px,3vw,40px)}
+.band h2{font-size:clamp(60px,11vw,150px);letter-spacing:-.02em}
+.band .num{font-size:22px}
+.about{padding:clamp(20px,3vw,36px) 0 clamp(40px,6vw,84px)}
+.about .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.about p{font-size:clamp(17px,1.5vw,20px);color:#d6cabf;max-width:60ch}.about dl{margin:0}
+.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:clamp(48px,7vw,100px)}
+.mos figure{margin:0;grid-column:span 6}.mos .g7{grid-column:span 7}.mos .g5{grid-column:span 5}.mos .g12{grid-column:span 12}
+.mos img{width:100%;height:clamp(240px,40vw,520px);object-fit:cover;display:block}.mos .g12 img{height:clamp(240px,50vw,680px)}
+@media(max-width:700px){.about .w{grid-template-columns:minmax(0,1fr)}.mos figure,.mos .g7,.mos .g5{grid-column:span 12}.mos img,.mos .g12 img{height:auto;aspect-ratio:5/4}.band{height:78vh;height:78svh}}
+/* galeri ve çizimler */
+.seq{position:relative;background:var(--bg)}.seq .stage{background:var(--bg)}
+.q{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ttl{position:absolute;z-index:2;inset:0;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(20,16,17,.25),rgba(20,16,17,0) 30%,rgba(20,16,17,.3) 60%,rgba(20,16,17,.92));padding-bottom:clamp(36px,5vw,64px);pointer-events:none}
+.ttl .w{width:100%}.ttl h2{font-size:clamp(56px,11vw,150px);letter-spacing:-.02em}.ttl .num{font-size:22px}
+.seq .tcap span{display:block;max-width:44ch;margin-top:6px}.cnt{font:400 15px/1 Archivo,sans-serif;color:var(--brass);flex:none;padding:12px 0}
+.seq+.about{padding-top:clamp(56px,8vw,110px)}
+
+.more{padding:1px 0 clamp(56px,8vw,120px)}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.gal figure{margin:0;grid-column:span 2}.gal figure.b{grid-column:span 3}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+figcaption{font-size:14px;color:var(--soft);padding-top:8px}
+.more h3{font-size:clamp(28px,3.4vw,42px);margin:clamp(40px,5vw,72px) 0 20px}
+.draw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.draw figure,.pics figure{margin:0}
+button.z{display:block;width:100%;min-height:0;padding:0;border:0;background:#fff;cursor:zoom-in}
+button.z:hover{background:#fff}
+button.z img{width:100%;height:auto;display:block}
+.draw button.z{padding:clamp(8px,1.2vw,16px)}.draw button.z img{aspect-ratio:4/3;object-fit:contain}
+.draw.pf button.z{padding:0;background:none}.draw.pf button.z img{aspect-ratio:1.414;object-fit:cover}
+.draw.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.olc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;border:0;padding:22px 0;border-bottom:1px solid var(--line)}
+.olc dt{border:0;padding:0;font:400 clamp(26px,3vw,38px)/1.1 "DM Serif Display",Georgia,serif;color:var(--brass)}.olc dd{border:0;padding:6px 0 0;color:var(--soft);font-size:14px}
+.pics.pafta{grid-template-columns:minmax(0,1fr)}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#141011;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.dz{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.dz button{border-color:var(--brass);background:transparent;color:var(--brass);flex:none}
+.dz button:hover{background:var(--brass);color:#1a1314}
+.ds{flex:1;min-height:0;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.ds{touch-action:pan-x pan-y;position:relative}.ds img{display:block;margin:0 auto;max-width:none;height:auto;background:#fff}.zb{display:flex;gap:8px;flex:none}#zk,#zb{width:46px;padding-inline:0;font-size:22px;line-height:1}#dh{position:sticky;left:0;margin:0 0 10px;font-size:15px;color:var(--soft)}#dt{min-width:0}
+@media(max-width:600px){.olc{grid-template-columns:repeat(2,minmax(0,1fr))}.draw.t3{grid-template-columns:minmax(0,1fr)}.gal figure,.gal figure.b{grid-column:span 3}.gal figure.w1{grid-column:span 6}.draw{grid-template-columns:minmax(0,1fr)}#mini{top:118px}}
+/* hizmet */
+.svc{border-top:1px solid var(--line);padding:clamp(56px,8vw,100px) 0}
+.svc .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+.svc h2{font-size:clamp(38px,5vw,64px)}
+.list>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list>div:first-child{border-top:1px solid var(--line)}
+.list h3{font-size:24px}
+.list p{color:var(--soft);font-size:15px}
+.svc .note{grid-column:2;color:var(--soft);font-size:15px}
+/* iletişim */
+.contact{background:var(--brass);color:#1a1314;padding:clamp(56px,9vw,120px) 0}
+.contact h2{font-size:clamp(44px,7vw,96px)}
+.contact p{max-width:52ch;margin:16px 0 26px;font-size:17px}
+.mail{font-family:"DM Serif Display",serif;font-size:clamp(26px,4.5vw,54px);text-decoration:none;border-bottom:1px solid;overflow-wrap:anywhere}
+.mail:hover{color:#fff}
+.row{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;margin-top:30px;font-size:16px}
+.row a:hover{color:#fff}
+button{font:500 15px Archivo,sans-serif;min-height:46px;padding:0 22px;border:1px solid #1a1314;background:#1a1314;color:var(--brass);cursor:pointer}
+button:hover{background:transparent;color:#1a1314}
+#ok{font-size:14px}
+footer{padding:22px 0 30px;font-size:13px;color:var(--soft)}
+/* hareket */
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}}
+@media(max-width:860px){.hero .w,.room .w,.room.flip .w,.svc .w{grid-template-columns:minmax(0,1fr)}.room.flip .pics{order:0}.svc .note{grid-column:auto}.rr{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{display:none}}
+@media(max-width:600px){.sheets{grid-template-columns:minmax(0,1fr)}.list>div{grid-template-columns:minmax(0,1fr);gap:4px}.pics.two{grid-template-columns:minmax(0,1fr)}.pics.two img:last-child{transform:none}.bar nav{width:100%}}
+.tcap{flex-wrap:wrap;padding:96px max(5vw,16px) 18px}.tcap>div:first-child{flex:1;min-width:0}
+.pp{pointer-events:auto;flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--brass);color:#141011;display:grid;place-items:center;cursor:pointer;padding:0}
+.pp svg{width:20px;height:20px;fill:currentColor}
+.cps{pointer-events:auto;flex:0 0 100%;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x pan-y;scrollbar-width:none;margin-right:calc(-1*max(5vw,16px));width:auto}.cps::-webkit-scrollbar{display:none}
+.cps button{flex:none;font:500 15px/1 Archivo,sans-serif;color:#efe6dc;background:rgba(20,16,17,.55);border:1px solid rgba(239,230,220,.32);border-radius:99px;padding:14px 16px;cursor:pointer}
+.cps button.on{background:#efe6dc;color:#141011;border-color:#efe6dc}
+.prd{position:absolute;inset:0;z-index:2;background:#141011;transform:translate3d(0,101%,0);pointer-events:none}
+.hs{position:absolute;left:0;top:0;z-index:2;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;cursor:pointer;visibility:hidden}
+.hs i{position:absolute;inset:9px;border-radius:50%;background:#8c1f2b;border:3px solid #fff;color:#fff;font:600 15px/24px Archivo,sans-serif;text-align:center}
+.hs::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid #8c1f2b}
+@media(prefers-reduced-motion:no-preference){.hs::before{animation:hs 1.6s ease-out infinite}@keyframes hs{to{transform:scale(2);opacity:0}}
+.draw figure{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.draw figure.in{opacity:1;transform:none}}
+.enter{height:auto}#mini,.tour #mini{top:16px}
+</style>
+</head>
+<body>
+
+<header id="hd"><div class="w bar">
+  <b>Varezz<i>Arch</i></b>
+  <nav><a href="#isler">İşler</a><a href="#neler">Hizmetler</a><a href="#iletisim">İletişim</a><a href="https://www.instagram.com/varezzarch/" aria-label="Instagram"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a></nav>
+</div></header>
+
+<div class="enter" id="enter"><section class="hero">
+  <img id="h1" src="img/vintarium-1.webp" alt="Vintarium şarap mahzeni render'ı">
+  <img id="h2" src="img/vintarium-2.webp" alt="">
+  <span class="cap">Vintarium şarap mahzeni · 2026</span>
+  <div class="w" id="ht">
+    <h1>Ezgi <i>Ünal</i></h1>
+    <div>
+      <p>İç mimari tasarım, 3D modelleme, render ve 1/1 detaya kadar teknik çizim.</p>
+      <small>İç Mimarlık ve Tasarım · İstanbul</small>
+    </div>
+  </div>
+</section></div>
+
+<section class="seq" id="isler" style="--n:3" aria-label="Vintarium görselleri">
+  <div class="stage">
+    <img class="q" src="img/vin-masa.webp" alt="Vintarium, tadım masası" data-n="Vintarium" data-k="">
+    <img class="q" data-src="img/vin-tezgah.webp" alt="Vintarium, Satış tezgâhı" data-n="Satış tezgâhı" data-k="Vintarium">
+    <img class="q" data-src="img/vintarium-2.webp" alt="Vintarium, Eğrisel şarap dolabı" data-n="Eğrisel şarap dolabı" data-k="Vintarium">
+    <div class="ttl"><div class="w"><span class="num">bir</span><h2>Vintarium</h2></div></div>
+    <div class="tcap"><div><b></b><span></span></div><i class="cnt"></i></div>
+    <div class="tbar"></div>
+  </div>
+</section>
+<section class="about rv">
+  <div class="w"><p>Mahzen ve şarap mağazası olarak tasarlanmıştır. Mekan üç bölümde çözülmüştür: tadım ve atölye alanı, ortada tuğla kemerle girilen yuvarlak mahzen ve satış tezgâhı. Mahzende duvarı takip eden eğrisel bir şarap dolabı yapılmış, karşısına chesterfield kanepe yerleştirilmiştir. Aydınlatma tavana ve rafların arkasına gizlenmiştir.</p><dl><dt>Tür</dt><dd>Mahzen ve şarap mağazası, konsept proje</dd><dt>Kapsam</dt><dd>Tasarım, teknik çizim, 3D model, render</dd><dt>Yıl</dt><dd>2026</dd></dl></div>
+</section>
+
+<section class="tour" id="vtur" aria-label="Vintarium içinde kaydırmalı tur">
+  <div class="stage">
+    <div class="sc" id="vPlan" style="background:#fff"><div class="world" style="width:2400px;height:2116px"><img data-src="img/vin-plan.webp" alt="Vintarium planı, boyalı"><svg viewBox="0 0 2400 2116" aria-hidden="true"><polyline id="vtrail" points=""/></svg></div><div class="me" id="vme"></div></div>
+    <div id="vshots"></div>
+    <div class="sc" id="vAA" style="background:#fff"><div class="world" style="width:3000px;height:1364px"><img data-src="img/vin-aa-cizgi.webp" alt="A-A kesiti, çizgi"><img data-src="img/vin-aa-boyali.webp" alt="A-A kesiti, boyalı"><i class="wl"></i></div></div>
+    <div class="sc" id="vBB" style="background:#fff"><div class="world" style="width:3000px;height:1364px"><img data-src="img/vin-bb-cizgi.webp" alt="B-B kesiti, çizgi"><img data-src="img/vin-bb-boyali.webp" alt="B-B kesiti, boyalı"><i class="wl"></i></div></div>
+    <div class="sc" id="vCC" style="background:#fff"><div class="world" style="width:3000px;height:1364px"><img data-src="img/vin-cc-cizgi.webp" alt="C-C kesiti, çizgi"><img data-src="img/vin-cc-boyali.webp" alt="C-C kesiti, boyalı"><i class="wl"></i></div></div>
+    <div class="sc" id="v10" style="background:#fff"><div class="world" style="width:2000px;height:1121px"><img data-src="img/vin-10.webp" alt="Şişelik tezgâhı görünüşü 1/10"></div></div>
+    <div class="sc" id="v5" style="background:#fff"><div class="world" style="width:2000px;height:1249px"><img data-src="img/vin-5.webp" alt="Şişelik ve kenar bandı detayı 1/5"></div></div>
+    <div class="sc" id="vCephe" style="background:#fff"><div class="world" style="width:2600px;height:937px"><img src="img/vin-cephe-cizgi.webp" alt="Vintarium cephesi, çizgi"><img data-src="img/vin-cephe-boyali.webp" alt="Vintarium cephesi, boyalı"><i class="wl"></i></div><img class="shot" id="vcr" data-src="img/vin-cephe.webp" alt="Vintarium cephe render&#39;ı"></div>
+    <div class="tcap"><div><b id="vn"></b><span id="vk"></span></div></div>
+    <div class="tbar" id="vb"></div>
+  </div>
+</section>
+
+<section class="more rv">
+  <div class="w">
+    <h3 id="cizimler0">Vintarium'un çizimleri</h3>
+    <div class="draw t3">
+      <figure><button class="z" type="button" data-t="Kat planı, 1/50"><img src="img/vin-plan.webp" alt="Vintarium, Kat planı, 1/50" loading="lazy"></button><figcaption>Kat planı, 1/50</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Cephe, 1/50"><img src="img/vin-cephe-boyali.webp" alt="Vintarium, Cephe, 1/50" loading="lazy"></button><figcaption>Cephe, 1/50</figcaption></figure>
+      <figure><button class="z" type="button" data-t="A-A kesiti, 1/20"><img src="img/vin-aa-boyali.webp" alt="Vintarium, A-A kesiti, 1/20" loading="lazy"></button><figcaption>A-A kesiti, 1/20</figcaption></figure>
+      <figure><button class="z" type="button" data-t="B-B kesiti, 1/20"><img src="img/vin-bb-boyali.webp" alt="Vintarium, B-B kesiti, 1/20" loading="lazy"></button><figcaption>B-B kesiti, 1/20</figcaption></figure>
+      <figure><button class="z" type="button" data-t="C-C kesiti, 1/20"><img src="img/vin-cc-boyali.webp" alt="Vintarium, C-C kesiti, 1/20" loading="lazy"></button><figcaption>C-C kesiti, 1/20</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Şişelik tezgâhı, 1/10"><img src="img/vin-10.webp" alt="Vintarium, Şişelik tezgâhı, 1/10" loading="lazy"></button><figcaption>Şişelik tezgâhı, 1/10</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seq" id="between" style="--n:6" aria-label="Between görselleri">
+  <div class="stage">
+    <img class="q" src="img/btw-cephe-yan.webp" alt="Between" data-n="Between" data-k="">
+    <img class="q" data-src="img/btw-n-su.webp" alt="Su üstü localar" data-n="Su üstü localar" data-k="Between">
+    <img class="q" data-src="img/btw-n-salon2.webp" alt="Ana salon" data-n="Ana salon" data-k="Between">
+    <img class="q" data-src="img/btw-n-wok.webp" alt="Wok tezgâhı ve döner merdiven" data-n="Wok tezgâhı ve döner merdiven" data-k="Between">
+    <img class="q" data-src="img/btw-4regions.webp" alt="4 Regions, köşe masa" data-n="4 Regions, köşe masa" data-k="Between">
+    <img class="q" data-src="img/btw-4r-lounge.webp" alt="4 Regions, oturma bölümleri" data-n="4 Regions, oturma bölümleri" data-k="Between">
+    <div class="ttl"><div class="w"><span class="num">iki</span><h2>Between</h2></div></div>
+    <div class="tcap"><div><b></b><span></span></div><i class="cnt"></i></div>
+    <div class="tbar"></div>
+  </div>
+</section>
+<section class="about rv">
+  <div class="w"><p>İki katlı bir Tayland restoranı olarak tasarlanmıştır. Girişe yuvarlak wok tezgâhı yerleştirilmiş, döner merdiven tezgâhın etrafından asma kata çıkarılmıştır. Zemin katta suyun içine oturan yuvarlak localar, asma katta örgü kozalar, bar ve 4 Regions yemek alanı çözülmüştür. Petrol yeşili, ceviz ve pirinç iki katta da sürdürülmüştür.</p><dl><dt>Tür</dt><dd>Restoran, konsept proje</dd><dt>Kapsam</dt><dd>Tasarım, malzeme seçimi, teknik çizim, render</dd><dt>Yıl</dt><dd>2026</dd></dl></div>
+</section>
+
+<section class="tour" id="tur" aria-label="Between içinde kaydırmalı tur">
+  <div class="stage">
+    <div class="sc" id="sPlan"><div class="world" id="wPlan" style="width:2000px;height:1812px">
+      <img id="pz" data-src="img/btw-zemin.webp" alt="Between zemin kat planı">
+      <img id="pa" data-src="img/btw-asma.webp" alt="Between asma kat planı">
+      <svg viewBox="0 0 2000 1812" aria-hidden="true"><polyline id="trail" points=""/></svg></div>
+      <div class="me" id="me"></div></div>
+    <div id="shots"></div>
+    <div class="sc" id="sKesit" style="background:#fff"><div class="world" id="wKesit" style="width:3000px;height:1597px"><img data-src="img/btw-dd.webp" alt="Between D-D kesiti, boyalı"></div></div>
+    <div class="sc" id="sDal" style="background:#fff">
+      <div class="world" id="w20" style="width:1800px;height:1741px"><img data-src="img/btw-cc-cizgi.webp" alt="C-C kesiti, çizgi"><img id="ccb" data-src="img/btw-cc-boyali.webp" alt="C-C kesiti, boyalı"><i class="wl" id="wl2"></i></div>
+      <div class="world" id="w10" style="width:1500px;height:816px"><img data-src="img/btw-aa10.webp" alt="Loca A-A kesiti 1/10"></div>
+      <div class="world" id="w5" style="width:1700px;height:1354px"><img data-src="img/btw-d02.webp" alt="D02 sırtlık birleşim detayı 1/5"></div>
+      <div class="world" id="w1" style="width:2000px;height:929px"><img data-src="img/btw-n02.webp" alt="N02 nokta detayı 1/1"></div></div>
+    <div class="sc" id="sCephe" style="background:#fff"><div class="world" id="wCephe" style="width:2400px;height:796px"><img src="img/btw-cephe-cizgi.webp" alt="Between cephesi, çizgi"><img id="cpb" data-src="img/btw-cephe-boyali.webp" alt="Between cephesi, boyalı"><i class="wl" id="wl1"></i></div>
+      <img class="shot" id="cpr" data-src="img/btw-cephe.webp" alt="Between cephe render'ı" style="object-position:45% 72%;transform-origin:45% 72%"></div>
+    <div class="tcap"><div><b id="tn"></b><span id="tk"></span></div></div>
+    <div class="tbar" id="tb"></div>
+  </div>
+</section>
+
+<section class="more rv">
+  <div class="w">
+    <h3 id="planlar">Between'in çizimleri</h3>
+    <div class="draw t3">
+      <figure><button class="z" type="button" data-t="Zemin kat planı, 1/50"><img src="img/btw-zemin.webp" alt="Zemin kat planı" loading="lazy"></button><figcaption>Zemin kat planı, 1/50</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Asma kat planı, 1/50"><img src="img/btw-asma.webp" alt="Asma kat planı" loading="lazy"></button><figcaption>Asma kat planı, 1/50</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Cephe, 1/50"><img src="img/btw-cephe-boyali.webp" alt="Cephe görünüşü" loading="lazy"></button><figcaption>Cephe, 1/50</figcaption></figure>
+      <figure><button class="z" type="button" data-t="A-A kesiti, 1/50"><img src="img/btw-aa.webp" alt="A-A kesiti" loading="lazy"></button><figcaption>A-A kesiti, 1/50</figcaption></figure>
+      <figure><button class="z" type="button" data-t="C-C kesiti, 1/20"><img src="img/btw-cc-boyali.webp" alt="C-C kesiti" loading="lazy"></button><figcaption>C-C kesiti, 1/20</figcaption></figure>
+      <figure><button class="z" type="button" data-t="D-D kesiti, 1/20"><img src="img/btw-dd.webp" alt="D-D kesiti" loading="lazy"></button><figcaption>D-D kesiti, 1/20</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Su üstü loca, 1/10"><img src="img/btw-so01.webp" alt="Su üstü loca planı" loading="lazy"></button><figcaption>Su üstü loca, 1/10</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Birleşim detayları, 1/5"><img src="img/btw-15.webp" alt="Birleşim detayları" loading="lazy"></button><figcaption>Birleşim detayları, 1/5</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Nokta detayları, 1/1"><img src="img/btw-11.webp" alt="Nokta detayları" loading="lazy"></button><figcaption>Nokta detayları, 1/1</figcaption></figure>
+    </div>
+    <h3>Between'in paftaları</h3>
+    <div class="draw t3 pf">
+      <figure><button class="z" type="button" data-w="1" data-t="Konsept paftası, A1"><img src="img/btw-konsept.webp" alt="Konsept paftası, A1" loading="lazy"></button><figcaption>Konsept paftası, A1</figcaption></figure>
+      <figure><button class="z" type="button" data-w="1" data-t="Malzeme ve mobilya paftası, zemin kat, A1"><img src="img/btw-malzeme-1.webp" alt="Malzeme ve mobilya paftası, zemin kat, A1" loading="lazy"></button><figcaption>Malzeme ve mobilya paftası, zemin kat, A1</figcaption></figure>
+      <figure><button class="z" type="button" data-w="1" data-t="Malzeme ve mobilya paftası, asma kat, A1"><img src="img/btw-malzeme-2.webp" alt="Malzeme ve mobilya paftası, asma kat, A1" loading="lazy"></button><figcaption>Malzeme ve mobilya paftası, asma kat, A1</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seq" id="chronos" style="--n:3" aria-label="CHRONOS görselleri">
+  <div class="stage">
+    <img class="q" src="img/chr-5.webp" alt="CHRONOS" data-n="CHRONOS" data-k="">
+    <img class="q" data-src="img/chr-4.webp" alt="Teşhir tezgâhları" data-n="Teşhir tezgâhları" data-k="CHRONOS">
+    <img class="q" data-src="img/chr-1.webp" alt="Pencere vitrini ve bekleme" data-n="Pencere vitrini ve bekleme" data-k="CHRONOS">
+    <div class="ttl"><div class="w"><span class="num">üç</span><h2>CHRONOS</h2></div></div>
+    <div class="tcap"><div><b></b><span></span></div><i class="cnt"></i></div>
+    <div class="tbar"></div>
+  </div>
+</section>
+<section class="about rv">
+  <div class="w"><p>Büyük Valide Han'daki eski gümüş atölyesi, saatçi atölyesi olarak yeniden işlevlendirilmiştir. Önce mekanın rölövesi çıkarılmıştır. Taş duvarlar, tonoz ve nişler korunmuş, eklenen bütün elemanlar ahşap, cam ve metalden tasarlanmıştır.</p><dl><dt>Yer</dt><dd>Büyük Valide Han, İstanbul</dd><dt>Kapsam</dt><dd>Rölöve, tasarım, 3D model, render</dd><dt>Yıl</dt><dd>2026</dd></dl></div>
+</section>
+
+<section class="tour" id="saat" aria-label="CHRONOS içinde 360 derece tur">
+  <div class="stage">
+    <img id="orto" data-src="img/chronos-cc.webp" alt="Atölyenin eski hâli, C-C ortofotosu">
+    <div id="strip"><div id="film">
+      <img data-src="img/chr-1.webp" width="1591" height="988" alt="Buzlu pencere, koltuk ve kapı"><img data-src="img/chr-2.webp" width="1748" height="900" alt="Kol saati dolabı"><img data-src="img/chr-3.webp" width="1672" height="940" alt="Kemerli niş"><img data-src="img/chr-4.webp" width="1639" height="960" alt="Teşhir tezgâhları"><img data-src="img/chr-5.webp" width="1590" height="989" alt="Tarihçe nişi ve çalışma masası"></div>
+      <div id="mini"><img data-src="img/chr-plan.webp" width="1900" height="1993" alt="CHRONOS planı"><svg viewBox="0 0 1900 1993" aria-hidden="true"><g id="koni"><path d="M0 0L-430 -760A873 873 0 0 1 430 -760Z" fill="#c98a2e" opacity=".5"/><circle r="52" fill="#8c1f2b"/></g></svg></div></div>
+    <i class="wl" id="wl3"></i>
+    <div class="tcap"><div><b id="cn"></b><span id="ck"></span></div></div>
+    <div class="tbar" id="cb"></div>
+  </div>
+</section>
+
+<section class="more rv">
+  <div class="w">
+    <h3 id="cizimler2">CHRONOS'un çizimleri</h3>
+    <div class="draw">
+      <figure><button class="z" type="button" data-t="Atölye planı, 1/20"><img src="img/chr-plan.webp" alt="CHRONOS planı" loading="lazy"></button><figcaption>Atölye planı, 1/20</figcaption></figure>
+      <figure><button class="z" type="button" data-t="Kapı ve pencere krokileri, el çizimi"><img src="img/chr-kroki.webp" alt="Kapı ve pencere rölöve krokileri, el çizimi" loading="lazy"></button><figcaption>Kapı ve pencere krokileri, el çizimi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seq" id="gultepe" style="--n:3" aria-label="Gültepe konutu görselleri">
+  <div class="stage">
+    <img class="q" src="img/gultepe-tv.webp" alt="Gültepe konutu, TV duvarı" data-n="Gültepe konutu" data-k="">
+    <img class="q" data-src="img/gultepe-salon.webp" alt="Gültepe konutu, Salon ve mutfak" data-n="Salon ve mutfak" data-k="Gültepe konutu">
+    <img class="q" data-src="img/gultepe-wc.webp" alt="Gültepe konutu, Banyo" data-n="Banyo" data-k="Gültepe konutu">
+    <div class="ttl"><div class="w"><span class="num">dört</span><h2>Gültepe konutu</h2></div></div>
+    <div class="tcap"><div><b></b><span></span></div><i class="cnt"></i></div>
+    <div class="tbar"></div>
+  </div>
+</section>
+<section class="about rv">
+  <div class="w"><p>Küçükçekmece'de 80,2 m²'lik bir daire. Müşterinin istekleri ve seçilen konsepte göre 2D proje hazırlanmış, mekanlar tasarlanmıştır. Adaçayı yeşili duvarlar, ceviz çıtalar ve yuvarlak hatlı mobilyalar kullanılmıştır.</p><dl><dt>Yer</dt><dd>Küçükçekmece, İstanbul</dd><dt>Kapsam</dt><dd>2D proje, iç mekan tasarımı, render</dd><dt>Yıl</dt><dd>2026</dd></dl></div>
+</section>
+
+<section class="seq" id="bordo" style="--n:3" aria-label="Bordo mermer banyo görselleri">
+  <div class="stage">
+    <img class="q" src="img/dark-luxury-banyo.webp" alt="Bordo mermer banyo, lavabo duvarı" data-n="Bordo mermer banyo" data-k="">
+    <img class="q" data-src="img/dark-luxury-wc.webp" alt="Bordo mermer banyo, WC nişi" data-n="WC nişi" data-k="Bordo mermer banyo">
+    <img class="q" data-src="img/dark-luxury-dus.webp" alt="Bordo mermer banyo, Duş ve ışıklı niş" data-n="Duş ve ışıklı niş" data-k="Bordo mermer banyo">
+    <div class="ttl"><div class="w"><span class="num">beş</span><h2>Bordo mermer banyo</h2></div></div>
+    <div class="tcap"><div><b></b><span></span></div><i class="cnt"></i></div>
+    <div class="tbar"></div>
+  </div>
+</section>
+<section class="about rv">
+  <div class="w"><p>Art deco ile neo-gotiğin birleştirildiği karanlık ve lüks bir banyo tasarlanmıştır. Bordo mermer, sivri kemerli aynalar, kristal avize ve ışıklı bir niş kullanılmıştır.</p><dl><dt>Stil</dt><dd>Çağdaş klasik, art deco, neo-gotik</dd><dt>Kapsam</dt><dd>Banyo tasarımı, render</dd><dt>Yıl</dt><dd>2026</dd></dl></div>
+</section>
+
+<section class="seq" id="diger" style="--n:2" aria-label="Diğer işler">
+  <div class="stage">
+    <img class="q" src="img/endustriyel-wc.webp" alt="Endüstriyel WC tasarımı" data-n="Endüstriyel WC" data-k="Japandi, modern lüks ve yumuşak endüstriyel stil birleştirilmiştir. WC tasarımı, render, 2026">
+    <img class="q" data-src="img/eskibag.webp" alt="Eskibağ Butik Otel girişi" data-n="Eskibağ Butik Otel" data-k="Büyükada'daki tarihi otelin rölöveleri, koruma esasları gözetilerek yeniden çizilmiştir. 2026">
+    <div class="ttl"><div class="w"><span class="num">altı</span><h2>Ve daha fazlası</h2></div></div>
+    <div class="tcap"><div><b></b><span></span></div><i class="cnt"></i></div>
+    <div class="tbar"></div>
+  </div>
+</section>
+
+<section class="svc" id="neler">
+  <div class="w">
+    <h2>Hizmetler</h2>
+    <div class="list">
+      <div><h3>İç mekan tasarımı</h3><p>Konsept, malzeme seçimi ve tefriş. Restoran, ıslak hacim, konut.</p></div>
+      <div><h3>Teknik çizim</h3><p>AutoCAD'de plan, kesit, görünüş ve detay. Projeler genel plandan nokta detayına kadar çizilmektedir.</p></div>
+      <dl class="olc"><div><dt>1/100</dt><dd>Genel plan ve yerleşim</dd></div><div><dt>1/50</dt><dd>Plan, kesit, cephe</dd></div><div><dt>1/20</dt><dd>Sistem kesiti, kısmi plan</dd></div><div><dt>1/5</dt><dd>Birleşim detayı</dd></div><div><dt>1/1</dt><dd>Nokta detayı</dd></div></dl>
+      <div><h3>Pafta hazırlama</h3><p>Konsept, analiz, malzeme ve sunum paftaları hazırlanır. Plan, kesit ve cepheler boyanır, A3 ve A1 ölçüsünde baskıya hazır teslim edilir.</p></div>
+      <div><h3>Modelleme ve render</h3><p>SketchUp'ta mekanın 3D modeli, malzemesi ve ışığı hazırlanmakta, ardından render alınmaktadır.</p></div>
+      <div><h3>Restorasyon rölövesi</h3><p>Tarihi yapıların plan, kesit, görünüş ve pencere-kapı detayları.</p></div>
+    </div>
+    <p class="note">Teslimde DWG, PDF ve görsel dosyaları verilmektedir. Fiyat, işin kapsamına göre belirlenmektedir.</p>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="w">
+    <h2>Birlikte çizelim</h2>
+    <p>Ne yapılacak, hangi ölçekte ve ne zamana lazım, kısaca yazmanız yeterli.</p>
+    <a class="mail" href="mailto:ezgiunal27@gmail.com">ezgiunal27@gmail.com</a>
+    <div class="row">
+      <button type="button" id="pay">Siteyi paylaş</button><button type="button" id="cp">E-postayı kopyala</button><span id="ok"></span>
+      <a href="https://www.instagram.com/varezzarch/"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg>@varezzarch</a>
+      <a href="https://www.linkedin.com/in/ezgi-%C3%BCnal-8532ab28a">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg" aria-label="Çizim"><div class="dz"><span id="dt"></span><div class="zb"><button type="button" id="zk" aria-label="Uzaklaştır">−</button><button type="button" id="zb" aria-label="Yaklaştır">+</button><button type="button" id="dx">Kapat</button></div></div><div class="ds" id="ds" tabindex="0"><p id="dh">Yaklaştırmak için iki parmağını aç ya da çift dokun</p><img id="di" src="img/btw-zemin.webp" alt=""></div></dialog>
+<footer><div class="w">© 2026 Ezgi Ünal · VarezzArch Interior &amp; Design Studio · İstanbul</div></footer>
+
+<script>
+{
+/* Between turu. sc: sahne, walk: plandaki yürüyüş noktaları (plan pikseli), shot: varılan durağın render'ı, w: kaydırma uzunluğu (ekran). */
+const Z='Zemin kat planı, 1/50',A='Asma kat planı, 1/50';
+const SEG=[
+ {sc:'cephe',w:1.9,n:'Between',k:'Cephe, 1/50'},
+ {sc:'gir',w:1.3,n:'Between',k:'Cephe render\'ı'},
+ {sc:'plan',f:0,fit:1,w:.8,at:[1755, 1037],n:'İçeri',k:Z},
+ {sc:'plan',f:0,walk:[[1755, 1037], [1641, 1045], [1543, 1105], [1434, 1132]],n:'Giriş',k:Z},
+ {sc:'plan',f:0,shot:'btw-n-wok.webp',n:'Wok tezgâhı',k:'Zemin kat'},
+ {sc:'plan',f:0,walk:[[1434, 1132], [1347, 1214], [1510, 1328], [1524, 1418]],n:'Salona doğru',k:Z},
+ {sc:'plan',f:0,shot:'btw-n-salon.webp',n:'Ana salon',k:'Zemin kat'},
+ {sc:'plan',f:0,walk:[[1524, 1418], [1510, 1328], [1347, 1214], [1244, 1091], [1211, 955], [1216, 778], [1306, 648], [1483, 615], [1578, 547]],n:'Suya doğru',k:Z},
+ {sc:'plan',f:0,shot:'btw-n-su2.webp',n:'Su üstü localar',k:'Zemin kat'},
+ {sc:'plan',f:0,walk:[[1578, 547], [1633, 656], [1695, 833], [1684, 990], [1624, 985], [1619, 914], [1605, 835], [1554, 759], [1483, 716], [1401, 699], [1325, 713]],n:'Döner merdiven',k:'Asma kata çıkış'},
+ {sc:'plan',f:1,walk:[[1244, 789], [1162, 751], [1075, 675], [999, 683]],n:'Asma kat',k:A},
+ {sc:'plan',f:1,shot:'between-thai-wc-1.webp',n:'WC, lavabo alanı',k:'Asma kat'},
+ {sc:'plan',f:1,walk:[[999, 683], [1075, 675], [1097, 601], [993, 493], [830, 384], [558, 370], [367, 419]],n:'4 Regions alanına doğru',k:A},
+ {sc:'plan',f:1,shot:'btw-4r-genel.webp',n:'4 Regions',k:'Asma kat'},
+ {sc:'plan',f:1,walk:[[367, 419], [558, 370], [830, 384], [993, 493], [1097, 601], [1189, 819], [1173, 947], [993, 958], [912, 941]],n:'Bara doğru',k:A},
+ {sc:'plan',f:1,shot:'btw-bar.webp',n:'Bar',k:'Asma kat'},
+ {sc:'plan',f:1,walk:[[912, 941], [1048, 1010], [1162, 1078], [1216, 1214], [1238, 1404]],n:'Kozalara doğru',k:A},
+ {sc:'plan',f:1,shot:'between-koza.webp',n:'Koza yemek alanı',k:'Asma kat'},
+ {sc:'kesit',w:2.8,n:'D-D kesiti',k:'Bina içinden kesilmiştir, 1/20'},
+ {sc:'dal',i:0,w:1.7,n:'1/20',k:'C-C kesiti, su üstü alan'},
+ {sc:'dal',i:1,w:1.1,n:'1/10',k:'Loca, A-A kesiti'},
+ {sc:'dal',i:2,w:1.1,n:'1/5',k:'D02, sırtlık ve havuz duvarı birleşimi'},
+ {sc:'dal',i:3,w:1.2,n:'1/1',k:'N02, Z bağlantı nokta detayı'}];
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ez=t=>t*t*(3-2*t);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tour=$('tur'),saat=$('saat'),enter=$('enter');
+const KOZA=SEG.filter(g=>g.shot).pop();
+/* sahne yüksekliği: telefonda adres çubuğu açılıp kapanınca değişmez */
+let H0=0;const olc=()=>{document.documentElement.style.setProperty('--hd',$('hd').offsetHeight+'px');H0=Math.max(...[...document.querySelectorAll('.stage')].map(e=>e.clientHeight))||innerHeight};olc();
+/* yalnız taşıma ve saydamlıkla çalışan geçişler: her karede yeniden boyama olmaz */
+const wrap=(e,c)=>{const d=document.createElement('div');d.className=c;e.replaceWith(d);d.append(e);return d};
+const wipeX=(box,x,w)=>{const d=w-x;box.style.transform=`translate3d(${-d}px,0,0)`;box.firstElementChild.style.transform=`translate3d(${d}px,0,0)`};
+const hid=b=>{if(b.style.visibility!=='hidden'){b.style.visibility='hidden';b.style.willChange=b.firstElementChild.style.willChange='auto'}};
+/* y: 1 altta bekler, 0 ekranı kaplar, -1 üstten çıkmıştır */
+const foto=(b,W,H,y,pan,z)=>{
+  const im=b.firstElementChild,rt=im.naturalWidth?im.naturalWidth/im.naturalHeight:1.5,w=Math.ceil(Math.max(W,H*rt)),h=w/rt,k=w+'x'+W;
+  if(b.k!==k){b.k=k;im.style.width=w+'px';im.style.height=h+'px'}
+  if(b.style.visibility!=='visible'){b.style.visibility='visible';b.style.willChange=im.style.willChange='transform'}
+  b.style.transform=calm?'none':`translate3d(0,${y*H}px,0)`;if(calm)b.style.opacity=1-Math.abs(y);
+  im.style.transform=`translate3d(${(W-w*z)*pan}px,${(H-h*z)/2-(calm?0:y*H*.8)}px,0) scale(${z})`;
+};
+const coz=im=>{if(im&&!im.z&&im.complete&&im.naturalWidth){im.z=1;im.decode().catch(()=>{})}};
+const vis=(e,o)=>{e.style.visibility=o>0?'visible':'hidden';e.style.opacity=o};
+/* kamera: w genişliğindeki çizimde (cx,cy) noktasını ekranın ortasına S ölçeğiyle koyar */
+const CAM=[0,0,1];
+const cam=(e,cx,cy,S)=>{const ox=innerWidth/2-cx*S,oy=H0*.42-cy*S;CAM[0]=ox;CAM[1]=oy;CAM[2]=S;e.style.transform=`translate(${ox}px,${oy}px) scale(${S})`;return[ox,oy]};
+const lim=(c,len,half)=>len<=2*half?len/2:cl(c,half,len-half);
+/* görseller tura yaklaşınca yüklenir */
+const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-src]').forEach(i=>{i.decoding='async';i.addEventListener('load',()=>{ciz();coz(i.closest('.ph')&&i)},{once:true});i.src=i.dataset.src;i.removeAttribute('data-src')});lo.unobserve(e.target)}}),{rootMargin:'300% 0px'});
+let tot=0,last=0;
+for(const g of SEG){
+  if(g.walk){g.d=[0];for(let i=1;i<g.walk.length;i++)g.d[i]=g.d[i-1]+Math.hypot(g.walk[i][0]-g.walk[i-1][0],g.walk[i][1]-g.walk[i-1][1]);g.L=g.d[g.d.length-1];last=g.walk[g.walk.length-1];g.w=cl(g.L/900,.45,1.1)}
+  else if(g.shot){g.at=last;g.w=1.3;g.im=new Image();g.im.dataset.src='img/'+g.shot;g.im.alt='Between, '+g.n;$('shots').append(g.im);g.box=wrap(g.im,'cw ph')}
+  g.s=tot;tot+=g.w;
+}
+
+const vtur=$('vtur');lo.observe(tour);lo.observe(saat);lo.observe(vtur);
+const cpW=wrap($('cpb'),'cw'),ccW=wrap($('ccb'),'cw'),stW=wrap($('strip'),'cw'),F1=SEG.find(g=>g.f);
+let OV=null,tp=0,ep=0,sp=0,cap='',cap2='';
+const DAL=[['w20',1800,1741,.55,.9],['w10',1500,816,.76,.27],['w5',1700,1354,.49,.51],['w1',2000,929,.5,.4]];
+const drawPlan=(g,u)=>{
+  let at=g.at,pts=[];const W=innerWidth,H=H0;
+  if(g.walk){const q=u*g.L;let i=1;while(i<g.walk.length-1&&g.d[i]<q)i++;const v=(q-g.d[i-1])/(g.d[i]-g.d[i-1]||1),a=g.walk[i-1],b=g.walk[i];at=[mix(a[0],b[0],v),mix(a[1],b[1],v)];pts=[...g.walk.slice(0,i),at]}
+  if(g.shot&&u<.5)pts=SEG[SEG.indexOf(g)-1].walk;
+  if(OV)at=OV.at;
+  const z=OV?ez(OV.u):g.fit?ez(u):1,S=mix(Math.min(W/2000,H*.8/1812)*.94,Math.max(W,H)/1050,z),o=cam($('wPlan'),mix(1000,at[0],z),mix(906,at[1],z),S);
+  $('me').style.transform=`translate(${o[0]+at[0]*S}px,${o[1]+at[1]*S}px)`;
+  $('trail').setAttribute('points',pts.join(' '));const fa=g.f?(g===F1?ez(cl(u/.35)):1):0;$('pz').style.visibility=fa<1?'inherit':'hidden';$('pa').style.opacity=fa;
+};
+const drawTour=()=>{
+  const W=innerWidth,H=H0,t=tp*tot,gi=Math.max(0,SEG.findIndex(x=>t<x.s+x.w)),g=tp>=1?SEG[SEG.length-1]:SEG[gi],u=cl((t-g.s)/g.w),sc=g.sc;
+  /* cephe: çizgi, boya, render, kapı */
+  vis($('sCephe'),sc==='cephe'?1:sc==='gir'?1-ez(cl((u-.82)/.18)):0);
+  if(sc==='cephe'||sc==='gir'){
+    const q=sc==='gir'?1:cl((u-.05)/.67),S=Math.max(W/2150,H*.52/796),x=q*2400;
+    cam($('wCephe'),mix(lim(mix(300,1700,q),2150,W/2/S),lim(830,2150,W/2/S),sc==='gir'?1:ez(cl((u-.74)/.24))),398,S);
+    wipeX(cpW,x,2400);$('wl1').style.left=x+'px';$('wl1').style.opacity=q>0&&q<1?1:0;
+    const o=sc==='gir'?ez(cl(u/.3)):0;vis($('cpr'),o);if(!calm)$('cpr').style.transform=`scale(${1+5*Math.pow(cl((u-.3)/.7),2)})`;
+  }
+  /* plan ve duraklar */
+  const pl=sc==='plan'?g:sc==='gir'?SEG[2]:KOZA;
+  const son=g===KOZA&&u>.5;
+  vis($('sPlan'),(sc==='plan'&&!son)||sc==='gir'?1:0);if(sc==='plan')drawPlan(g,u);else if(sc==='gir')drawPlan(pl,0);
+  for(const x of SEG)if(x.shot){
+    if(x!==g){hid(x.box);if(x===SEG[gi+1])coz(x.im);continue}
+    const y=1-ez(cl(u/.26))-ez(cl((u-.76)/.24));foto(x.box,W,H,y,mix(.12,.88,ez(cl((u-.2)/.6))),mix(1.12,1.02,u));
+  }
+  /* kesitte yürüyüş: zeminden sağdan sola, merdivenden yukarı, asma katta sağa */
+  const it=sc==='kesit'?ez(cl((u-.88)/.12)):0,ku=sc==='kesit'?u:0;
+  vis($('sKesit'),sc==='kesit'||son?1:0);$('sKesit').style.transform=`translate3d(0,${-it*H}px,0)`;
+  if(sc==='kesit'||son){
+    const R=[[2500,1180],[1500,1180],[620,1120],[620,620],[1500,560],[2500,560]],near=Math.max(H/950,W/1750),fit=Math.min(W/3000,H*.72/1597);
+    const q=cl((ku-.04)/.68)*(R.length-1),i=Math.min(R.length-2,Math.floor(q)),v=ez(q-i),e=ez(cl((ku-.72)/.14)),S=mix(near,fit,e);
+    const cx=lim(mix(R[i][0],R[i+1][0],q-i),3000,W/2/near),cy=cl(mix(R[i][1],R[i+1][1],v),H*.46/near-60,1597-H*.4/near);
+    cam($('wKesit'),mix(cx,1500,e),mix(cy,798,e),S);
+  }
+  /* ölçek inişi */
+  const da=sc==='dal'||it>0,di=sc==='dal'?g.i:0,du=sc==='dal'?u:0;vis($('sDal'),da?1:0);$('sDal').style.transform=`translate3d(0,${sc==='dal'?0:(1-it)*H}px,0)`;
+  DAL.forEach(([id,w,h,fx,fy],i)=>{
+    const e=$(id);if(!da){e.style.visibility='hidden';return}
+    const fit=Math.max(Math.min(W/w,H*.64/h)*.94,H*(i===0?.4:.46)/h),nx=i===di+1,in_=i===di?1:nx?ez(cl((du-.8)/.17)):0,out=i===di&&i<3?ez(cl((du-.7)/.3)):0;
+    const o=i===di?(i<3?1-ez(cl((du-.76)/.13)):1):in_;vis(e,o);if(!o)return;
+    const S=fit*mix(.8,1,in_)*(calm?1:1+out*2.4),pan=nx?0:mix(0,w,ez(cl((du-.08)/.58)));
+    cam(e,mix(lim(i===0?w/2:pan,w,W/2/fit),fx*w,out),mix(h/2,fy*h,out),S);
+  });
+  if(da&&di===0){const x=1800*cl((du-.1)/.54);wipeX(ccW,x,1800);$('wl2').style.left=x+'px';$('wl2').style.opacity=x>0&&x<1800?1:0}
+  if(cap!==g.n+g.k){cap=g.n+g.k;$('tn').textContent=g.n;$('tk').textContent=g.k}
+  $('tb').style.transform=`scaleX(${tp})`;
+};
+/* CHRONOS: eski hâl, sonra planın ortasında durup saat yönünde dönüş */
+const YON=[205,305,360,405,490],AD=['Pencere ve kapı','Kol saati dolabı','Kemerli niş','Teşhir tezgâhları','Tarihçe nişi ve çalışma masası'],film=$('film'),FI=[...film.children],OR=FI.map(i=>i.getAttribute('width')/i.getAttribute('height'));
+const drawSaat=()=>{
+  const W=innerWidth,H=H0,u=sp,q=cl((u-.07)/.12),x=q*W;
+  wipeX(stW,x,W);$('wl3').style.left=x+'px';$('wl3').style.opacity=q>0&&q<1?1:0;
+  const h=Math.max(H,W/1.6),ov=.13;film.style.height=h+'px';
+  let at=0;const mid=[];FI.forEach((im,i)=>{const w=h*OR[i],m=i?w*ov:0;im.style.width=w+'px';im.style.marginLeft=-m+'px';at-=m;mid.push(at+w/2);at+=w});
+  const px=(at-W)*cl((u-.22)/.76);film.style.transform=`translate(${-px}px,-50%)`;
+  const c=px+W/2;let i=0;while(i<3&&c>mid[i+1])i++;const v=cl((c-mid[i])/(mid[i+1]-mid[i]));
+  $('koni').setAttribute('transform',`translate(960 900) rotate(${mix(YON[i],YON[i+1],v)})`);
+  const n=q<.5?'Eski hâli':AD[v>.5?i+1:i],k=q<.5?'Gümüş atölyesi, C-C ortofotosu':'CHRONOS saatçi atölyesi';
+  if(cap2!==n){cap2=n;$('cn').textContent=n;$('ck').textContent=k}
+  $('cb').style.transform=`scaleX(${u})`;
+};
+const drawEnter=()=>{
+  const p=ep;
+  $('h2').style.opacity=ez(cl((p-.55)/.3));
+  if(!calm){$('h1').style.transform=`scale(${1+.5*p*p+.2*p})`;$('h2').style.transform=`scale(${mix(1.35,1,cl((p-.5)/.5))})`}
+};
+/* Vintarium turu, Between ile aynı düzen */
+const VS=[
+ {c:'Cephe',w:1.8,n:'Vintarium',k:'Cephe, 1/50'},
+ {c:'gir',w:1.3,n:'Vintarium',k:'Cephe render\'ı'},
+ {fit:1,w:.8,at:[685, 267],n:'İçeri',k:'Kat planı, 1/50'},
+ {walk:[[685, 267], [685, 507], [725, 667], [699, 827]],n:'Tadım alanına doğru',k:'Kat planı, 1/50'},
+ {shot:'vin-masa.webp',n:'Tadım masası',k:'Tadım ve atölye'},
+ {walk:[[699, 827], [760, 733], [893, 773], [965, 907], [1035, 1035]],n:'Mahzene doğru',k:'Kat planı, 1/50'},
+ {shot:'vintarium-1.webp',n:'Mahzen',k:'Tuğla kemerin içi'},
+ {walk:[[1035, 1035], [965, 907], [933, 760], [1147, 733], [1453, 773], [1675, 987]],n:'Tezgâha doğru',k:'Kat planı, 1/50'},
+ {shot:'vin-tezgah.webp',n:'Satış tezgâhı',k:'Perakende alanı'},
+ {c:'AA',w:1.4,n:'A-A kesiti',k:'Satış tezgâhı, 1/20'},
+ {c:'BB',w:1.4,n:'B-B kesiti',k:'Tadım ve atölye, 1/20'},
+ {c:'CC',w:1.4,n:'C-C kesiti',k:'Mahzen, 1/20'},
+ {c:'10',w:1,n:'1/10',k:'Şişelik tezgâhı, görünüş'},
+ {c:'5',w:1.1,n:'1/5',k:'Şişelik kesiti ve kenar bandı'}];
+let vtot=0,vl=0,cap3='';const DIM={Cephe:[2600,937],AA:[3000,1364],BB:[3000,1364],CC:[3000,1364],10:[2000,1121],5:[2000,1249]};
+for(const g of VS){
+  if(g.walk){g.d=[0];for(let i=1;i<g.walk.length;i++)g.d[i]=g.d[i-1]+Math.hypot(g.walk[i][0]-g.walk[i-1][0],g.walk[i][1]-g.walk[i-1][1]);g.L=g.d[g.d.length-1];vl=g.walk[g.walk.length-1];g.w=cl(g.L/800,.5,1.1)}
+  else if(g.shot){g.at=vl;g.w=1.3;g.im=new Image();g.im.dataset.src='img/'+g.shot;g.im.alt='Vintarium, '+g.n;$('vshots').append(g.im);g.box=wrap(g.im,'cw ph')}
+  g.s=vtot;vtot+=g.w;
+}
+let vp=0;
+const VL=VS.filter(g=>g.shot).pop();for(const c in DIM){const w=$('v'+c).firstElementChild;if(w.querySelector('.wl'))wrap(w.children[1],'cw')}
+const drawVin=()=>{
+  const W=innerWidth,H=H0,t=vp*vtot,g=vp>=1?VS[VS.length-1]:VS.find(x=>t<x.s+x.w),u=cl((t-g.s)/g.w),j=VS.indexOf(g);
+  const son=g===VL&&u>.5,plan=(!g.c&&!son)||g.c==='gir';vis($('vPlan'),plan?1:0);
+  if(plan){
+    const q0=g.c==='gir'?VS[2]:g,v0=g.c==='gir'?0:u;let at=q0.at,pts=[];
+    if(q0.walk){const q=v0*q0.L;let i=1;while(i<q0.walk.length-1&&q0.d[i]<q)i++;const v=(q-q0.d[i-1])/(q0.d[i]-q0.d[i-1]||1),a=q0.walk[i-1],b=q0.walk[i];at=[mix(a[0],b[0],v),mix(a[1],b[1],v)];pts=[...q0.walk.slice(0,i),at]}
+    if(q0.shot&&u<.5)pts=VS[j-1].walk;
+    if(OV)at=OV.at;
+    const z=OV?ez(OV.u):q0.fit?ez(v0):1,S=mix(Math.min(W/2400,H*.76/2116)*.94,Math.max(W,H)/1500,z),o=cam($('vPlan').firstElementChild,mix(1200,at[0],z),mix(1058,at[1],z),S);
+    $('vme').style.transform=`translate(${o[0]+at[0]*S}px,${o[1]+at[1]*S}px)`;$('vtrail').setAttribute('points',pts.join(' '));
+  }
+  for(const x of VS)if(x.shot){
+    if(x!==g){hid(x.box);if(x===VS[j+1])coz(x.im);continue}
+    const y=1-ez(cl(u/.26))-ez(cl((u-.76)/.24));foto(x.box,W,H,y,mix(.14,.86,ez(cl((u-.2)/.6))),mix(1.12,1.02,u));
+  }
+  for(const c in DIM){
+    const e=$('v'+c),k=VS.findIndex(x=>x.c===c),me=k===j||(c==='Cephe'&&g.c==='gir'),sl=son&&c==='AA',nx=sl||(k===j+1&&g.c&&g.c!=='Cephe'&&u>.84),it=g.c&&j<VS.length-1&&g.c!=='Cephe'&&g.c!=='gir'?ez(cl((u-.84)/.16)):0;
+    if(!me&&!nx){vis(e,0);continue}
+    vis(e,c==='Cephe'&&g.c==='gir'?1-ez(cl((u-.82)/.18)):1);e.style.transform=`translate3d(0,${sl?0:nx?(1-it)*H:-it*H}px,0)`;
+    const [w,h]=DIM[c],w0=e.firstElementChild,v=nx?0:c==='Cephe'&&g.c==='gir'?1:u,wl=w0.querySelector('.wl');
+    const S=wl?Math.max(W*.96/w,H*(c==='Cephe'?.44:.5)/h):Math.max(Math.min(W/w,H*.66/h)*.95,H*.42/h),q=cl((v-.12)/.7),x=q*w;
+    cam(w0,lim(mix(0,w,c==='Cephe'?mix(.08,.78,q):ez(q)),w,W/2/S),h/2,S);
+    if(wl){wipeX(w0.children[1],x,w);wl.style.left=x+'px';wl.style.opacity=q>0&&q<1?1:0}
+  }
+  if(g.c==='gir'||j===0){
+    const o=g.c==='gir'?ez(cl(u/.3)):0,im=$('vcr'),f=Math.min(1,W/H/2.585),pp=f<1?cl((.775-.5*f)/(1-f)):.5,ox=(.775-pp*(1-f))/f*100;vis(im,o);
+    im.style.objectPosition=pp*100+'% 50%';im.style.transformOrigin=ox+'% 78%';if(!calm)im.style.transform=`scale(${1+3.2*Math.pow(cl((u-.3)/.7),2)})`;
+  }
+  if(cap3!==g.n+g.k){cap3=g.n+g.k;$('vn').textContent=g.n;$('vk').textContent=g.k}
+  $('vb').style.transform=`scaleX(${vp})`;
+};
+/* fotoğraf sahneleri: her görsel bir sonrakine kaydırmayla geçer */
+const QS=[...document.querySelectorAll('.seq')].map(el=>{lo.observe(el);const c=el.querySelector('.tcap');const im=[...el.querySelectorAll('.q')];const bx=im.map(e=>{e.classList.remove('q');return wrap(e,'cw ph')});return{el,im,bx,t:el.querySelector('.ttl'),c,b:c.querySelector('b'),s:c.querySelector('span'),i:c.querySelector('.cnt'),bar:el.querySelector('.tbar'),p:0,last:-1}});
+const drawSeq=o=>{
+  const n=o.im.length,H=H0,W=innerWidth,D=.45,t=o.p*(n-1+D),i=Math.min(n-1,Math.floor(t)),u=t-i,g=i<n-1?ez(cl((u-D)/(1-D))):0;
+  o.bx.forEach((e,j)=>{
+    if(j!==i&&!(j===i+1&&g>0)){hid(e);if(j===i+1)coz(o.im[j]);return}
+    const life=cl((t-(j-1+D))/(j?2-D:1.6));e.style.zIndex=j===i?0:1;
+    foto(e,W,H,j===i?0:1-g,mix(.22,.78,j?life:.5+life*.3),mix(1.1,1.02,life));
+    if(!calm){if(j===i&&g)e.style.transform=`translate3d(0,${-g*H*.16}px,0)`;e.style.opacity=j===i?1-g*.6:1}
+  });
+  const k=g>.5?i+1:i,two=o.el.id==='diger',ti=two?cl(1-(t-.08)/.14):cl(1-(t-D)/.3);
+  o.t.style.opacity=ti;o.t.firstElementChild.style.transform=calm?'':`translateY(${-(1-ti)*60}px)`;
+  const cf=cl(Math.abs(g-.5)*5-.5)*(1-ti);o.c.style.opacity=k===0&&!two?0:cl(1-ti*4);o.b.parentNode.style.opacity=i<n-1&&g>0?cf:1;
+  if(k!==o.last){o.last=k;o.b.textContent=o.im[k].dataset.n;o.s.textContent=o.im[k].dataset.k;o.i.textContent=(k+1)+' / '+n}
+  o.bar.style.transform=`scaleX(${o.p})`;
+};
+/* oynatıcı: sahne görününce kendi oynar; dokun: sonraki, yana sürükle: ileri geri, plan noktası: odaya gir */
+const IC={d:'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>',o:'<svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>',b:'<svg viewBox="0 0 20 20"><path d="M10 3V0L4.500 4.500 10 9V6a5 5 0 1 1-5 5H2a8 8 0 1 0 8-8z"/></svg>'};
+const PL=[];
+const oynat=(el,K,set,ch,R)=>{
+  const st=el.querySelector('.stage'),c=el.querySelector('.tcap'),o={el,T:0,on:!calm,gor:false,tw:null,end:K[K.length-1][0],drag:false};
+  const pT=T=>{let i=1;while(i<K.length-1&&K[i][0]<T)i++;const a=K[i-1],b=K[i];return cl(mix(a[1],b[1],cl((T-a[0])/(b[0]-a[0]||1))))};
+  const Tp=p=>{let i=1;while(i<K.length-1&&K[i][1]<=p)i++;const a=K[i-1],b=K[i];return mix(a[0],b[0],cl((p-a[1])/(b[1]-a[1]||1)))};
+  ch.forEach(x=>x.T=Tp(x.p)+.01);
+  const pp=document.createElement('button');pp.type='button';pp.className='pp';c.append(pp);
+  const prd=document.createElement('div');prd.className='prd';st.append(prd);
+  let cps=null,act=-1,ic='';
+  if(ch[0].n&&el.classList.contains('tour')){cps=document.createElement('div');cps.className='cps';ch.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.n;b.onclick=()=>git(i);cps.append(b)});c.append(cps)}
+  const simdi=()=>{let i=0;while(i<ch.length-1&&ch[i+1].T<=o.T+.02)i++;return i};
+  o.ciz=()=>{set(pT(o.T));const i=simdi();
+    if(cps&&i!==act){act=i;[...cps.children].forEach((b,j)=>b.classList.toggle('on',j===i));const b=cps.children[i];cps.scrollTo({left:b.offsetLeft-cps.offsetLeft-20,behavior:calm?'auto':'smooth'})}
+    const k=o.T>=o.end-.01?'b':o.on?'d':'o';if(k!==ic){ic=k;pp.innerHTML=IC[k];pp.setAttribute('aria-label',{b:'Baştan oynat',d:'Durdur',o:'Oynat'}[k])}};
+  const perde=T=>{if(calm){o.T=T;o.ciz();return}o.kilit=1;prd.animate([{transform:'translate3d(0,101%,0)'},{transform:'none'}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>{o.T=T;o.ciz();prd.animate([{transform:'none'},{transform:'translate3d(0,-101%,0)'}],{duration:380,easing:'ease-out',fill:'forwards'}).onfinish=()=>{o.kilit=0;bas()}}};
+  const git=i=>{i=cl(i,0,ch.length-1);if(o.kilit)return;const j=simdi();o.on=!calm;if(!calm&&(i===j+1||(i===j&&o.T-ch[i].T<1.5)))o.tw={a:o.T,b:ch[i].T,t:0,d:.7};else perde(ch[i].T);bas()};
+  o.git=git;o.p=p=>{o.T=Tp(p);o.on=!calm;o.ciz();bas()};
+  pp.onclick=()=>{if(o.T>=o.end-.01){o.on=true;perde(0)}else{o.on=!o.on;o.ciz();bas()}};
+  let x0=0,y0=0,T0=0,t0=0,id=null;
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button)return;id=e.pointerId;x0=e.clientX;y0=e.clientY;T0=o.T;t0=e.timeStamp});
+  st.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-x0;if(!o.drag){if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(e.clientY-y0))return;o.drag=true;o.tw=null;try{st.setPointerCapture(id)}catch(x){}}
+    o.T=cl(T0-dx/innerWidth*R,0,o.end);o.kir=1;bas()});
+  const birak=e=>{if(e.pointerId!==id)return;id=null;if(o.drag){o.drag=false;bas();return}
+    if(e.type==='pointerup'&&e.timeStamp-t0<450&&Math.hypot(e.clientX-x0,e.clientY-y0)<9)git(simdi()+(e.clientX>innerWidth*.32?1:-1))};
+  st.addEventListener('pointerup',birak);st.addEventListener('pointercancel',birak);
+  new IntersectionObserver(q=>{o.gor=q[q.length-1].isIntersecting;if(o.gor)bas()},{threshold:.5}).observe(st);
+  PL.push(o);return o;
+};
+let run=0,z0=0;
+const bas=()=>{if(!run){z0=0;run=requestAnimationFrame(tick)}};
+const tick=z=>{
+  run=0;const dt=z0?Math.min(.05,(z-z0)/1000):.016;z0=z;let dev=false;
+  for(const o of PL){
+    if(o.tw){const w=o.tw;w.t+=dt/w.d;if(w.f)w.f(Math.min(1,w.t));else o.T=mix(w.a,w.b,ez(Math.min(1,w.t)));if(w.t>=1){o.tw=null;if(w.son)w.son()}dev=true}
+    else if(o.drag||o.kir){o.kir=0;dev=dev||(o.on&&o.gor)}
+    else if(o.on&&o.gor&&!o.kilit&&o.T<o.end){o.T=Math.min(o.end,o.T+dt);dev=true}
+    else continue;
+    try{o.ciz()}catch(x){}
+  }
+  if(dev)run=requestAnimationFrame(tick);
+};
+/* zaman çizelgeleri */
+const cizelge=(L,tt,sn)=>{const K=[[0,0]];let T=0;for(const g of L){if(g.fit){T+=4.5;K.push([T,g.s/tt])}T+=sn(g);K.push([T,(g.s+g.w)/tt])}return K};
+const nokta=(L,tt)=>L.filter(g=>g.shot).map(g=>({n:g.n,p:(g.s+g.w*.27)/tt}));
+const vCh=[{n:'Cephe',p:0},{n:'Plan',p:VS[2].s/vtot-1e-6},...nokta(VS,vtot),...VS.filter(g=>g.c&&g.c!=='Cephe'&&g.c!=='gir').map(g=>({n:g.n,p:g.s/vtot}))];
+const bCh=[{n:'Cephe',p:0},{n:'Zemin kat',p:SEG[2].s/tot-1e-6},...SEG.filter(g=>g.shot&&!g.f).map(g=>({n:g.n,p:(g.s+g.w*.27)/tot})),{n:'Asma kat',p:F1.s/tot},...SEG.filter(g=>g.shot&&g.f).map(g=>({n:g.n,p:(g.s+g.w*.27)/tot})),...SEG.filter(g=>g.sc==='kesit'||g.sc==='dal').map(g=>({n:g.n,p:g.s/tot}))];
+const noktalar=(L,tt,sahne,kat)=>L.filter(g=>g.shot&&!g.f).map((g,i)=>{const b=document.createElement('button');b.type='button';b.className='hs';b.innerHTML='<i>'+(i+1)+'</i>';b.setAttribute('aria-label',g.n+', içeri gir');sahne.append(b);return{b,g}});
+const vH=noktalar(VS,vtot,$('vPlan')),bH=noktalar(SEG,tot,$('sPlan'));
+const goster=(H,L,tt,p)=>{const f=L.find(g=>g.fit),t=p*tt,a=!OV&&t>f.s-.01&&t<f.s+f.w*.12;for(const h of H){h.b.style.visibility=a?'visible':'hidden';if(a)h.b.style.transform=`translate(${CAM[0]+h.g.at[0]*CAM[2]}px,${CAM[1]+h.g.at[1]*CAM[2]}px)`}};
+const pv=oynat(vtur,cizelge(VS,vtot,g=>g.fit?1.4:g.shot?3.8:g.walk?g.w*1.3:({Cephe:4,gir:2.4,10:2.8,5:3.4})[g.c]||4.2),p=>{vp=p;drawVin();goster(vH,VS,vtot,p);if(vH[0].b.style.visibility==='visible')$('vk').textContent='Bir noktaya dokun, içeri gir'},vCh,5);
+const pb=oynat(tour,cizelge(SEG,tot,g=>g.fit?1.4:g.shot?3.6:g.walk?g.w*1.3:g.sc==='cephe'?4.6:g.sc==='gir'?2.4:g.sc==='kesit'?9:g.i?3:4.2),p=>{tp=p;drawTour();goster(bH,SEG,tot,p);if(bH[0].b.style.visibility==='visible')$('tk').textContent='Bir noktaya dokun, içeri gir'},bCh,5);
+oynat(saat,[[0,0],[1.2,.07],[3,.2],[26,1]],p=>{sp=p;drawSaat()},[{n:'Eski hâli',p:0},...AD.map((n,i)=>({n,p:.2+.78*i/4}))],2.4);
+for(const [H,L,tt,o] of [[vH,VS,vtot,pv],[bH,SEG,tot,pb]])for(const h of H)h.b.onclick=()=>{if(o.tw||o.kilit)return;const g=h.g;if(calm){o.p((g.s+g.w*.3)/tt);return}OV={at:g.at,u:0};cap=cap3='';o.tw={t:0,d:.9,f:u=>{OV.u=u},son:()=>{OV=null;o.p(g.s/tt+1e-4)}}};
+for(const q of QS){const n=q.im.length,D=.45,m=n-1+D,K=[[0,0]];let T=0;for(let i=0;i<n;i++){T+=i?2.4:3;K.push([T,(i+D)/m]);if(i<n-1){T+=1.1;K.push([T,(i+1)/m])}}
+  oynat(q.el,K,p=>{q.p=p;drawSeq(q)},q.im.map((_,i)=>({n:'',p:i/m})),3.5)}
+/* giriş: bir kez kendi açılır */
+{let t=0,l=0;const f=z=>{t+=l?Math.min(50,z-l)/1000:0;l=z;ep=ez(cl((t-1.6)/3.6));drawEnter();if(ep<1)requestAnimationFrame(f)};if(calm)drawEnter();else requestAnimationFrame(f)}
+const ciz=()=>{for(const o of PL)o.ciz()};
+let W0=innerWidth;addEventListener('resize',()=>{const h=H0;olc();if(innerWidth===W0&&H0===h)return;W0=innerWidth;ciz()});
+ciz();
+}
+{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.draw figure').forEach(el=>io.observe(el));
+const hd=document.getElementById('hd');
+const onScroll=()=>hd.classList.toggle('on',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const dlg=document.getElementById('dlg'),di=document.getElementById('di'),ds=document.getElementById('ds');
+/* çizim penceresi: önce küçük, ardından tam çözünürlük; iki parmak, çift dokunma ve düğmelerle yaklaşır */
+const BUYUK=new Set(['btw-11', 'btw-15', 'btw-aa', 'btw-asma', 'btw-cc-boyali', 'btw-cephe-boyali', 'btw-dd', 'btw-konsept', 'btw-malzeme-1', 'btw-malzeme-2', 'btw-so01', 'btw-zemin']);let zw=0,fw=0,mx=0;
+const boy=(w,cx=ds.clientWidth/2,cy=ds.clientHeight/2)=>{w=Math.min(mx,Math.max(fw,w));const r=di.getBoundingClientRect(),d=ds.getBoundingClientRect(),px=(d.left+cx-r.left)/r.width,py=(d.top+cy-r.top)/r.height;zw=w;di.style.width=w+'px';const q=di.getBoundingClientRect();ds.scrollLeft+=q.left+px*q.width-d.left-cx;ds.scrollTop+=q.top+py*q.height-d.top-cy};
+document.querySelectorAll('button.z').forEach(z=>z.addEventListener('click',()=>{const m=z.querySelector('img'),y=m.getAttribute('src'),n=y.replace(/^img\/|\.webp$/g,'');di.src=y;di.alt=m.alt;document.getElementById('dt').textContent=z.dataset.t;dlg.showModal();
+  fw=ds.clientWidth-24;mx=Math.max(fw*2.5,BUYUK.has(n)?4200:2600);zw=fw;di.style.width=fw+'px';ds.scrollTo(0,0);
+  if(BUYUK.has(n)){const b=new Image();b.onload=()=>{if(dlg.open&&di.getAttribute('src')===y)di.src=b.src};b.src='img/'+n+'-b.webp'}}));
+document.getElementById('zb').addEventListener('click',()=>boy(zw*1.7));document.getElementById('zk').addEventListener('click',()=>boy(zw/1.7));
+let p2=null,sd=0;const ara=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ds.addEventListener('touchstart',e=>{if(e.touches.length===2)p2={d:ara(e.touches),w:zw}},{passive:true});
+ds.addEventListener('touchmove',e=>{if(p2&&e.touches.length===2){e.preventDefault();const d=ds.getBoundingClientRect(),t=e.touches;boy(p2.w*ara(t)/p2.d,(t[0].clientX+t[1].clientX)/2-d.left,(t[0].clientY+t[1].clientY)/2-d.top)}},{passive:false});
+ds.addEventListener('touchend',e=>{if(e.touches.length<2)p2=null});
+di.addEventListener('click',e=>{const d=ds.getBoundingClientRect(),n=e.timeStamp;if(n-sd<350){sd=0;boy(zw<fw*1.5?Math.max(fw*3,mx*.45):fw,e.clientX-d.left,e.clientY-d.top)}else sd=n});
+dlg.addEventListener('close',()=>di.removeAttribute('src'));
+document.getElementById('dx').addEventListener('click',()=>dlg.close());
+document.getElementById('pay').addEventListener('click',async()=>{
+  const u=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/ND4M6gmpReqBRURqwA26U9',q=document.getElementById('ok');
+  if(navigator.share)try{await navigator.share({title:'VarezzArch · Ezgi Ünal',url:u});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);q.textContent='Bağlantı kopyalandı'}catch(e){q.textContent=u;return}setTimeout(()=>q.textContent='',2500)});
+const b=document.getElementById('cp'),o=document.getElementById('ok');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ezgiunal27@gmail.com');o.textContent='Kopyalandı'}catch(e){o.textContent='ezgiunal27@gmail.com'}setTimeout(()=>o.textContent='',2500)});
+}
+</script>
+</body>
+</html>
